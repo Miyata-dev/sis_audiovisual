@@ -41,6 +41,9 @@ services:
     container_name: sis-audiovisual-backend
     env_file:
       - ./services/backend/.env
+    depends_on:
+      postgres:
+        condition: service_healthy
     restart: always
     networks:
       - app-network
@@ -58,7 +61,7 @@ services:
     env_file:
       - ./services/ai-service/.env
     environment:
-      - OLLAMA_URL=http://ollama:11434
+      - OLLAMA_URL=http://ollama:8080
       - OLLAMA_MODEL=llama3.2:3b
     depends_on:
       - ollama
@@ -78,6 +81,24 @@ services:
     restart: always
     networks:
       - app-network
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: sis-audiovisual-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: LaMejorContrasena67@
+      POSTGRES_DB: sistema_votos
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   grafana:
     build:
@@ -99,3 +120,4 @@ networks:
 
 volumes:
   ollama_data:
+  postgres_data:
