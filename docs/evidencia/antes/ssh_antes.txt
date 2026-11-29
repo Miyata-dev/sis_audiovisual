@@ -1,0 +1,5 @@
+Sun Nov 29 01:45:32 UTC 2026
+port 22
+maxauthtries 6
+permitrootlogin without-password
+passwordauthentication no
