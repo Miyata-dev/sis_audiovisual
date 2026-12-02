@@ -4,11 +4,8 @@ services:
     container_name: sis-audiovisual-proxy
     ports:
       - "80:8080"
-      # Descomentar la siguiente línea y el volumen de letsencrypt cuando se genere el certificado TLS con Certbot (si es que se usa):
-      # - "443:8443"
     volumes:
       - ./infrastructure/proxy/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-      # - /etc/letsencrypt:/etc/letsencrypt:ro
     depends_on:
       frontend:
         condition: service_healthy
@@ -71,6 +68,7 @@ services:
       - ./services/backend/.env
     restart: always
     networks:
+      - publica
       - interna
     read_only: true
     tmpfs:
@@ -103,6 +101,7 @@ services:
       - ollama
     restart: always
     networks:
+      - publica
       - interna
     read_only: true
     tmpfs:
