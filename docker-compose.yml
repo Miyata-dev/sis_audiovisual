@@ -97,8 +97,6 @@ services:
     environment:
       - OLLAMA_URL=http://ollama:8080
       - OLLAMA_MODEL=llama3.2:3b
-      - HF_HOME=/tmp/huggingface
-      - XDG_CACHE_HOME=/tmp/.cache
     depends_on:
       - ollama
     restart: always
@@ -106,9 +104,10 @@ services:
       - publica
       - interna
     read_only: true
+    volumes:
+      - ai_cache:/app/.cache
     tmpfs:
       - /tmp
-      - /app/.cache
       - /root/.cache
     security_opt:
       - no-new-privileges:true
@@ -176,3 +175,4 @@ networks:
 
 volumes:
   ollama_data:
+  ai_cache:
