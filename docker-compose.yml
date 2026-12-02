@@ -97,6 +97,8 @@ services:
     environment:
       - OLLAMA_URL=http://ollama:8080
       - OLLAMA_MODEL=llama3.2:3b
+      - HF_HOME=/tmp/huggingface
+      - XDG_CACHE_HOME=/tmp/.cache
     depends_on:
       - ollama
     restart: always
@@ -106,6 +108,7 @@ services:
     read_only: true
     tmpfs:
       - /tmp
+      - /app/.cache
       - /root/.cache
     security_opt:
       - no-new-privileges:true
@@ -114,7 +117,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 512M
+          memory: 1536M
 
   ollama:
     build:
@@ -134,6 +137,11 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
     deploy:
       resources:
         limits:
