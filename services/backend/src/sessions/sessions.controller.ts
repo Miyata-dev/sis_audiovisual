@@ -6,7 +6,6 @@ import * as multer from 'multer';
 import ffmpeg from 'fluent-ffmpeg';
 import ffprobeStatic from 'ffprobe-static';
 import { Prisma } from '@prisma/client';
-import { GoogleAuth } from 'google-auth-library';
 import axios from 'axios';
 import PDFDocument from 'pdfkit';
 import { PDFParse } from 'pdf-parse';
@@ -18,7 +17,6 @@ ffmpeg.setFfprobePath(ffprobeStatic.path);
 
 @Controller('sessions')
 export class SessionsController {
-  private readonly googleAuth = new GoogleAuth();
 
   constructor(
     private readonly sessionsService: SessionsService,
@@ -30,22 +28,10 @@ export class SessionsController {
   // Llama al servicio de IA. En Cloud Run usa token de identidad
   // en local llama sin autenticacion
   private async callAiService<T>(route: string, body: unknown): Promise<T> {
-    const baseUrl = process.env.AI_SERVICE_URL || 'http://sis-audiovisual-ai:8000';
-
-    if (!baseUrl.startsWith('https://')) {
-      const res = await axios.post<T>(`${baseUrl}${route}`, body, { timeout: 600000 });
-      return res.data;
-    }
-
-    const client = await this.googleAuth.getIdTokenClient(baseUrl);
-    const res = await client.request<T>({
-      url: `${baseUrl}${route}`,
-      method: 'POST',
-      data: body,
-      timeout: 600000,
-    });
-    return res.data;
-  }
+  const baseUrl = process.env.AI_SERVICE_URL || 'http://sis-audiovisual-ai:8000';
+  const res = await axios.post<T>(`${baseUrl}${route}`, body, { timeout: 600000 });
+  return res.data;
+}
 
   private probeDuration(input: string): Promise<number> {
     return new Promise((resolve) => {
