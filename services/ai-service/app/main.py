@@ -183,7 +183,7 @@ async def chat_con_transcripcion(request: ChatRequest):
     ]
  
     try:
-        respuesta_ia = await ollama_chat(messages, {"temperature": 0, "num_ctx": 8192})
+        respuesta_ia = await ollama_chat(messages, {"temperature": 0, "num_ctx": 2048})
         return {"pregunta": request.pregunta, "respuesta": respuesta_ia}
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error en el LLM: {str(e)}")
