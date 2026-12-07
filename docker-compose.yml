@@ -118,7 +118,7 @@ services:
         limits:
           memory: 1536M
 
-ollama:
+  ollama:
     build:
       context: ./services/ollama
       dockerfile: Dockerfile
@@ -148,7 +148,7 @@ ollama:
         limits:
           memory: 6G
 
-grafana:
+  grafana:
     build:
       context: ./infrastructure/monitoring/grafana-cloud
       dockerfile: Dockerfile
