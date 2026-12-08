@@ -23,8 +23,8 @@ ENV NODE_ENV=production
 
 # Metadata    
 LABEL maintainer="equipo-sis-audiovisual" \
-      description="Backend Node.js/NestJS para sistema audiovisual" \
-      project="sis_audiovisual"
+  description="Backend Node.js/NestJS para sistema audiovisual" \
+  project="sis_audiovisual"
 
 RUN groupadd -r nodejs && useradd -r -g nodejs nestjs
 
@@ -34,6 +34,7 @@ COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/schema.prisma ./
 COPY --from=builder /app/prisma.config.ts ./
 COPY --from=builder /app/package.json ./package.json
+COPY --from=builder /app/start-with-secrets.mjs ./start-with-secrets.mjs
 
 RUN chown -R nestjs:nodejs /app
 USER nestjs
@@ -43,4 +44,4 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:3000/api').then(r => r.ok ? process.exit(0) : process.exit(1)).catch(() => process.exit(1))"
 
-CMD ["node", "dist/main"]
+CMD ["node", "start-with-secrets.mjs", "node", "dist/main"]
