@@ -17,8 +17,6 @@ model = WhisperModel(model_size, device="cpu", compute_type="int8")
  
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://ollama:11434").rstrip("/")
 
-# En Cloud Run ollama exige autenticacion, se envia un token de identidad.
-# En local (http://) no se usa token.
 _token_cache = {"value": None, "exp": 0.0}
 
 
@@ -30,7 +28,6 @@ def _fetch_ollama_token() -> str:
 async def ollama_headers() -> dict:
     if not OLLAMA_URL.startswith("https://"):
         return {}
-    # El token dura 1 hora, se reutiliza 50 minutos
     if not _token_cache["value"] or time.time() > _token_cache["exp"]:
         _token_cache["value"] = await asyncio.to_thread(_fetch_ollama_token)
         _token_cache["exp"] = time.time() + 50 * 60

@@ -6,9 +6,17 @@ import { PrismaService } from '../prisma/PrismaService.js';
 
 @Module({
   imports: [
-    JwtModule.register({
-      secret: 'SECRETO_DE_PRUEBA',
-      signOptions: { expiresIn: '1d' },
+    JwtModule.registerAsync({
+      useFactory: () => {
+        const secret = process.env.JWT_SECRET;
+        if (!secret) {
+          throw new Error('JWT_SECRET environment variable is required');
+        }
+        return {
+          secret,
+          signOptions: { expiresIn: '1d' },
+        };
+      },
     }),
   ],
   controllers: [AuthController],
