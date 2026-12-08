@@ -15,5 +15,6 @@ sudo iptables -A DOCKER-USER -i lo -j RETURN
 sudo iptables -A DOCKER-USER -m conntrack --ctstate ESTABLISHED,RELATED -j RETURN
 sudo iptables -A DOCKER-USER -s 10.0.0.0/16 -j RETURN
 sudo iptables -A DOCKER-USER -s 172.16.0.0/12 -j RETURN
-sudo iptables -A DOCKER-USER -p tcp -m conntrack --ctorigdstport 80,443 -j RETURN
+sudo iptables -A DOCKER-USER -p tcp -m conntrack --ctorigdstport 80 -j RETURN
+sudo iptables -A DOCKER-USER -p tcp -m conntrack --ctorigdstport 443 -j RETURN
 sudo iptables -A DOCKER-USER -j DROP
