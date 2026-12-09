@@ -1,0 +1,24 @@
+# Fecha: 2026-12-09 00:37:37 UTC
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    10.0.0.0/16                # SSH solo VPC / Instance Connect
+80/tcp                     ALLOW IN    Anywhere                   # HTTP proxy
+443/tcp                    ALLOW IN    Anywhere                   # HTTPS proxy
+80/tcp (v6)                ALLOW IN    Anywhere (v6)              # HTTP proxy
+443/tcp (v6)               ALLOW IN    Anywhere (v6)              # HTTPS proxy
+
+
+Chain DOCKER-USER (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 RETURN     0    --  lo     *       0.0.0.0/0            0.0.0.0/0           
+ 1438  219K RETURN     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+  171 10260 RETURN     0    --  *      *       10.0.0.0/16          0.0.0.0/0           
+    3   180 RETURN     0    --  *      *       172.16.0.0/12        0.0.0.0/0           
+    0     0 RETURN     6    --  *      *       0.0.0.0/0            0.0.0.0/0            ctorigdstport 80
+   18  1048 RETURN     6    --  *      *       0.0.0.0/0            0.0.0.0/0            ctorigdstport 443
+    0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0           

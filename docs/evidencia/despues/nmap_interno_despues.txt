@@ -1,0 +1,25 @@
+# Fecha: 2026-12-09 19:45:44 UTC | origen: 10.0.138.202 (SG gs-VicenteCarlos-Proyecto-ec2, mismo SG que la app)
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-09 19:45 UTC
+Nmap scan report for ip-10-0-137-200.ec2.internal (10.0.137.200)
+Host is up (0.00094s latency).
+
+PORT      STATE    SERVICE
+22/tcp    filtered ssh
+80/tcp    open     http
+443/tcp   open     https
+3000/tcp  filtered ppp
+8000/tcp  filtered http-alt
+8080/tcp  filtered http-proxy
+11434/tcp filtered unknown
+
+Nmap done: 1 IP address (1 host up) scanned in 1.23 seconds
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-09 19:45 UTC
+Nmap scan report for sisaudiovisual-db-vicentecarlos.c2xweqy0gk8z.us-east-1.rds.amazonaws.com (10.0.135.182)
+Host is up (0.00037s latency).
+rDNS record for 10.0.135.182: ip-10-0-135-182.ec2.internal
+
+PORT     STATE SERVICE
+5432/tcp open  postgresql
+
+Nmap done: 1 IP address (1 host up) scanned in 0.03 seconds
+# Nota: el 5432 salio open porque esta instancia compartia el SG de la app. Ver nmap_interno_5432_contraprueba.txt

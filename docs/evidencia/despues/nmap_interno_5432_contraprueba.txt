@@ -1,0 +1,10 @@
+# Fecha: 2026-12-09 20:05:18 UTC | origen: 10.0.138.202 (SG sisaudiovisual-test-sg, sin acceso a RDS)
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-09 20:05 UTC
+Nmap scan report for sisaudiovisual-db-vicentecarlos.c2xweqy0gk8z.us-east-1.rds.amazonaws.com (10.0.135.182)
+Host is up.
+rDNS record for 10.0.135.182: ip-10-0-135-182.ec2.internal
+
+PORT     STATE    SERVICE
+5432/tcp filtered postgresql
+
+Nmap done: 1 IP address (1 host up) scanned in 2.03 seconds

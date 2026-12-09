@@ -1,0 +1,34 @@
+# Fecha: 2026-12-09 00:37:37 UTC
+HTTP/1.1 301 Moved Permanently
+Server: nginx
+Date: Wed, 09 Dec 2026 00:37:37 GMT
+Content-Type: text/html
+Content-Length: 162
+Connection: keep-alive
+Location: https://127.0.0.1/
+
+--- HTTPS ---
+* ALPN: curl offers h2,http/1.1
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+*  subject: CN=sisaudiovisual-utalca.duckdns.org
+*  expire date: Mar  7 22:12:36 2027 GMT
+*  issuer: C=US; O=Let's Encrypt; CN=YE2
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://127.0.0.1/
+* [HTTP/2] [1] [:method: HEAD]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: 127.0.0.1]
+* [HTTP/2] [1] [:path: /]
+* [HTTP/2] [1] [user-agent: curl/8.5.0]
+* [HTTP/2] [1] [accept: */*]
+> HEAD / HTTP/2
+< HTTP/2 200 
+< server: nginx
+< strict-transport-security: max-age=31536000; includeSubDomains
+< x-content-type-options: nosniff
+< x-frame-options: SAMEORIGIN
+HTTP/2 200 
+server: nginx
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN

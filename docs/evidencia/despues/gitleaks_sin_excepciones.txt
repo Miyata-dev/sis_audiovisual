@@ -1,0 +1,40 @@
+Finding:     ..._USER=admin1
+   GRAFANA_ADMIN_PASSWORD=[1;3;mREDACTED[0m
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.879664
+File:        .env.example
+Line:        2
+Commit:      c45a9fd6c8463e014235c59cb586ac44aa8efae3
+Author:      Vicente Farías
+Email:       vicfarias23@alumnos.utalca.cl
+Date:        2026-11-01T20:19:57Z
+Fingerprint: c45a9fd6c8463e014235c59cb586ac44aa8efae3:.env.example:generic-api-key:2
+
+Finding:     1   [1;3;mREDACTED[0m
+Secret:      [1;3;mREDACTED[0m
+RuleID:      private-key
+Entropy:     1.831862
+File:        docs/evidencia/antes/trivy_antes.txt
+Line:        3751
+Commit:      081f797cb125d8e225fedf401dd63f444e4fc95b
+Author:      Vicente Farías
+Email:       vicfarias23@alumnos.utalca.cl
+Date:        2026-11-29T02:03:21Z
+Fingerprint: 081f797cb125d8e225fedf401dd63f444e4fc95b:docs/evidencia/antes/trivy_antes.txt:private-key:3751
+
+Finding:     .../nestjs/nest/master?token=[1;3;mREDACTED[0m
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.584963
+File:        backend/README.md
+Line:        5
+Commit:      518798382ed22441657cdbcd357dfb42bf35fe6d
+Author:      Miyata-Dev
+Email:       hklosteverlong@gmail.com
+Date:        2026-09-23T00:51:12Z
+Fingerprint: 518798382ed22441657cdbcd357dfb42bf35fe6d:backend/README.md:generic-api-key:5
+
+[90m1:19AM[0m [32mINF[0m 103 commits scanned.
+[90m1:19AM[0m [32mINF[0m scan completed in 4.57s
+[90m1:19AM[0m [31mWRN[0m leaks found: 3
