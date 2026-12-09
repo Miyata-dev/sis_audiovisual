@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# 1. Hardening de acceso remoto SSH
+# Hardening de acceso remoto SSH
 cat <<'SSHEOF' | sudo tee /etc/ssh/sshd_config.d/00-hardening.conf >/dev/null
 PermitRootLogin no
 PasswordAuthentication no
@@ -15,7 +15,7 @@ SSHEOF
 sudo sshd -t
 sudo systemctl reload ssh
 
-# 2. Protección contra fuerza bruta con fail2ban (backend systemd para Ubuntu 24.04)
+# Prote contra fuerza bruta con fail2ban, backend systemd para Ubuntu 24.04
 sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq fail2ban
 
@@ -33,7 +33,7 @@ F2BEOF
 
 sudo systemctl enable --now fail2ban
 
-# 3. Persistir reglas UFW + DOCKER-USER tras reinicios sin desinstalar UFW
+# Persistir LAS reglas UFW + DOCKER-USER tras reinicios sin desinstalar UFW
 cat <<'SVCEOF' | sudo tee /etc/systemd/system/docker-user-firewall.service >/dev/null
 [Unit]
 Description=Aplicar reglas UFW y DOCKER-USER tras iniciar Docker
