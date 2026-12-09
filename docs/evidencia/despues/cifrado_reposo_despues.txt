@@ -1,0 +1,80 @@
+# Fecha: 2026-12-09 21:17:11 UTC | origen: CloudShell
+
+### EBS (instancias del proyecto)
+------------------------------------------------------------------------------------------------------------------------
+|                                                    DescribeVolumes                                                   |
++-----------------------+-----+-------+--------------------------------------------------------------------------------+
+|  vol-001f564b44ef47ec8|  55 |  True |  arn:aws:kms:us-east-1:960589047484:key/02ff95f7-38fd-405c-8f39-5374314d7b6d   |
+|  vol-0bec0882460fcbc5d|  40 |  True |  arn:aws:kms:us-east-1:960589047484:key/02ff95f7-38fd-405c-8f39-5374314d7b6d   |
++-----------------------+-----+-------+--------------------------------------------------------------------------------+
+
+### S3: sisaudiovisual-contenidosesiones-vicentecarlos
+-- cifrado
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "AES256"
+                },
+                "BucketKeyEnabled": true,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+-- versionado
+{
+    "Status": "Enabled"
+}
+-- acceso publico
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+-- politica TLS
+{"Version":"2012-10-17","Statement":[{"Sid":"DenegarSiNoEsTLS","Effect":"Deny","Principal":"*","Action":"s3:*","Resource":["arn:aws:s3:::sisaudiovisual-contenidosesiones-vicentecarlos","arn:aws:s3:::sisaudiovisual-contenidosesiones-vicentecarlos/*"],"Condition":{"Bool":{"aws:SecureTransport":"false"}}}]}
+
+### S3: sisaudiovisual-respaldos-vicentecarlos
+-- cifrado
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "aws:kms",
+                    "KMSMasterKeyID": "arn:aws:kms:us-east-1:960589047484:key/d0db23bd-f7e4-415a-bcfc-9612def1ea50"
+                },
+                "BucketKeyEnabled": true,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+-- versionado
+{
+    "Status": "Enabled"
+}
+-- acceso publico
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+-- politica TLS
+{"Version":"2012-10-17","Statement":[{"Sid":"DenegarSiNoEsTLS","Effect":"Deny","Principal":"*","Action":"s3:*","Resource":["arn:aws:s3:::sisaudiovisual-respaldos-vicentecarlos","arn:aws:s3:::sisaudiovisual-respaldos-vicentecarlos/*"],"Condition":{"Bool":{"aws:SecureTransport":"false"}}}]}
