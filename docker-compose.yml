@@ -3,12 +3,12 @@ services:
     image: nginxinc/nginx-unprivileged:1.27-alpine
     container_name: sis-audiovisual-proxy
     ports:
-      - "80:8080"
-      - "443:8443"
+    - 80:8080
+    - 443:8443
     volumes:
-      - ./infrastructure/proxy/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-      - /etc/letsencrypt:/etc/letsencrypt:ro
-      - /var/www/certbot:/var/www/certbot:ro
+    - ./infrastructure/proxy/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    - /etc/letsencrypt:/etc/letsencrypt:ro
+    - /var/www/certbot:/var/www/certbot:ro
     depends_on:
       frontend:
         condition: service_healthy
@@ -16,27 +16,31 @@ services:
         condition: service_healthy
     restart: always
     networks:
-      - publica
-      - interna
+    - publica
+    - interna
     read_only: true
     tmpfs:
-      - /tmp
-      - /var/cache/nginx
+    - /tmp
+    - /var/cache/nginx
     security_opt:
-      - no-new-privileges:true
+    - no-new-privileges:true
     cap_drop:
-      - ALL
+    - ALL
     deploy:
       resources:
         limits:
           cpus: '0.50'
           memory: 128M
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/healthz"]
+      test:
+      - CMD
+      - wget
+      - -q
+      - --spider
+      - http://127.0.0.1:8080/healthz
       interval: 30s
       timeout: 10s
       retries: 3
-
   frontend:
     build:
       context: ./services/frontend
@@ -44,108 +48,118 @@ services:
     container_name: sis-audiovisual-frontend
     restart: always
     networks:
-      - interna
+    - interna
     read_only: true
     tmpfs:
-      - /tmp
-      - /var/cache/nginx
+    - /tmp
+    - /var/cache/nginx
     security_opt:
-      - no-new-privileges:true
+    - no-new-privileges:true
     cap_drop:
-      - ALL
+    - ALL
     deploy:
       resources:
         limits:
           cpus: '0.50'
           memory: 128M
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
+      test:
+      - CMD
+      - wget
+      - -q
+      - --spider
+      - http://127.0.0.1:8080/
       interval: 30s
       timeout: 10s
       retries: 3
-
   backend:
     build:
       context: ./services/backend
       dockerfile: Dockerfile
     container_name: sis-audiovisual-backend
     env_file:
-      - ./services/backend/.env
+    - ./services/backend/.env
     restart: always
     networks:
-      - publica
-      - interna
+    - publica
+    - interna
     read_only: true
     tmpfs:
-      - /tmp
+    - /tmp
     security_opt:
-      - no-new-privileges:true
+    - no-new-privileges:true
     cap_drop:
-      - ALL
+    - ALL
     deploy:
       resources:
         limits:
           cpus: '1.0'
           memory: 768M
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api').then(r => r.ok ? process.exit(0) : process.exit(1)).catch(() => process.exit(1))"]
+      test:
+      - CMD
+      - node
+      - -e
+      - 'fetch(''http://127.0.0.1:3000/api'').then(r => r.ok ? process.exit(0) : process.exit(1)).catch(()
+        => process.exit(1))'
       interval: 30s
       timeout: 10s
       retries: 3
-
   ai-service:
     build:
       context: ./services/ai-service
       dockerfile: Dockerfile
     container_name: sis-audiovisual-ai
     env_file:
-      - ./services/ai-service/.env
+    - ./services/ai-service/.env
     environment:
-      - OLLAMA_URL=http://ollama:8080
-      - OLLAMA_MODEL=llama3.2:3b
+    - OLLAMA_URL=http://ollama:8080
+    - OLLAMA_MODEL=llama3.2:3b
     depends_on:
-      - ollama
+    - ollama
     restart: always
     networks:
-      - publica
-      - interna
+    - publica
+    - interna
     read_only: true
     volumes:
-      - ai_cache:/app/.cache
+    - ai_cache:/app/.cache
     tmpfs:
-      - /tmp
+    - /tmp
     security_opt:
-      - no-new-privileges:true
+    - no-new-privileges:true
     cap_drop:
-      - ALL
+    - ALL
     deploy:
       resources:
         limits:
           cpus: '1.5'
           memory: 1536M
-
   ollama:
     build:
       context: ./services/ollama
       dockerfile: Dockerfile
     container_name: sis-audiovisual-ollama
     volumes:
-      - ollama_data:/root/.ollama
+    - ollama_data:/root/.ollama
     environment:
-      - OLLAMA_KEEP_ALIVE=1h
-      - OLLAMA_NUM_PARALLEL=1
-      - OLLAMA_MAX_LOADED_MODELS=1
+    - OLLAMA_KEEP_ALIVE=1h
+    - OLLAMA_NUM_PARALLEL=1
+    - OLLAMA_MAX_LOADED_MODELS=1
     restart: always
     networks:
-      - interna
+    - interna
     tmpfs:
-      - /tmp
+    - /tmp
     security_opt:
-      - no-new-privileges:true
+    - no-new-privileges:true
     cap_drop:
-      - ALL
+    - ALL
     healthcheck:
-      test: ["CMD", "ollama", "list"]
+      test:
+      - CMD
+      - ollama
+      - list
       interval: 30s
       timeout: 10s
       retries: 3
@@ -154,7 +168,6 @@ services:
         limits:
           cpus: '2.0'
           memory: 6G
-
   grafana:
     build:
       context: ./infrastructure/monitoring/grafana-cloud
@@ -164,77 +177,151 @@ services:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Se debe definir GRAFANA_ADMIN_PASSWORD}
       GF_PATHS_DATA: /tmp/grafana
+      GF_SERVER_ROOT_URL: https://sisaudiovisual-utalca.duckdns.org/grafana/
+      GF_SERVER_SERVE_FROM_SUB_PATH: 'true'
     restart: always
     networks:
-      - publica
-      - interna
+    - publica
+    - interna
     read_only: true
     tmpfs:
-      - /tmp
+    - /tmp
     security_opt:
-      - no-new-privileges:true
+    - no-new-privileges:true
     cap_drop:
-      - ALL
+    - ALL
     deploy:
       resources:
         limits:
           cpus: '0.50'
           memory: 256M
-
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:v0.49.1
     container_name: sis-audiovisual-cadvisor
     restart: always
     networks:
-      - interna
+    - interna
     read_only: true
     tmpfs:
-      - /tmp
-      - /run
+    - /tmp
+    - /run
     volumes:
-      - /sys:/sys:ro
-      - /var/lib/docker:/var/lib/docker:ro
-      - /dev/disk:/dev/disk:ro
+    - /sys:/sys:ro
+    - /var/lib/docker:/var/lib/docker:ro
+    - /dev/disk:/dev/disk:ro
     security_opt:
-      - no-new-privileges:true
+    - no-new-privileges:true
     cap_drop:
-      - ALL
+    - ALL
     deploy:
       resources:
         limits:
           cpus: '0.25'
           memory: 192M
-
   prometheus:
     image: prom/prometheus:v2.55.1
+    command:
+    - --config.file=/etc/prometheus/prometheus.yml
+    - --storage.tsdb.path=/tmp/prometheus
+    - --storage.tsdb.retention.time=6h
     container_name: sis-audiovisual-prometheus
-    user: "65534:65534"
+    user: 65534:65534
     restart: always
     networks:
-      - interna
+    - interna
     read_only: true
     tmpfs:
-      - /tmp
-      - /prometheus
+    - /tmp
+    - /prometheus
     volumes:
-      - ./infrastructure/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    - ./infrastructure/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
     security_opt:
-      - no-new-privileges:true
+    - no-new-privileges:true
     cap_drop:
-      - ALL
+    - ALL
     deploy:
       resources:
         limits:
           cpus: '0.25'
           memory: 256M
-
+  loki:
+    image: grafana/loki:2.9.8
+    container_name: sis-audiovisual-loki
+    command: -config.file=/etc/loki/local-config.yaml
+    volumes:
+    - ./infrastructure/monitoring/loki.yml:/etc/loki/local-config.yaml:ro
+    restart: always
+    networks:
+    - interna
+    read_only: true
+    tmpfs:
+    - /tmp
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 256M
+  promtail:
+    image: grafana/promtail:2.9.8
+    container_name: sis-audiovisual-promtail
+    command: -config.file=/etc/promtail/config.yml
+    restart: always
+    networks:
+    - interna
+    read_only: true
+    tmpfs:
+    - /tmp
+    volumes:
+    - ./infrastructure/monitoring/promtail.yml:/etc/promtail/config.yml:ro
+    - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    - promtail_targets:/shared
+    - promtail_targets:/shared
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: '0.20'
+          memory: 128M
+  container-names:
+    image: python:3.12-alpine
+    container_name: sis-audiovisual-names
+    command: python3 /app/exporter.py
+    restart: always
+    networks:
+    - interna
+    read_only: true
+    volumes:
+    - ./infrastructure/monitoring/container_names_exporter.py:/app/exporter.py:ro
+    - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    - promtail_targets:/shared
+    - promtail_targets:/shared
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: '0.10'
+          memory: 32M
 networks:
   publica:
     driver: bridge
   interna:
     driver: bridge
     internal: true
-
 volumes:
-  ollama_data:
-  ai_cache:
+  ollama_data: null
+  ai_cache: null
+  promtail_targets:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
