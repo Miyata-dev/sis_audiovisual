@@ -1,12 +1,10 @@
 FROM grafana/grafana:11.6.0
 
 LABEL maintainer="equipo-sis-audiovisual" \
-      description="Grafana con Cloud Monitoring y Cloud Logging" \
-      version="1.1"
+      description="Grafana con Prometheus y cAdvisor" \
+      version="2.0"
 
 USER 472
-
-RUN grafana cli plugins install googlecloud-logging-datasource
 
 ENV GF_SERVER_HTTP_PORT=3000 \
     GF_USERS_ALLOW_SIGN_UP=false \
