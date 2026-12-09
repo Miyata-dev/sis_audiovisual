@@ -1,0 +1,6 @@
+# Fecha: 2026-12-09 (antes de aplicar cambios) | origen: CloudShell
+# sisaudiovisual-contenidosesiones-vicentecarlos
+- cifrado: SSE-S3 (AES256)
+- versionado: sin configurar
+- politica de bucket: NoSuchBucketPolicy (no existia)
+- acceso publico: bloqueado (4/4)

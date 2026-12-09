@@ -1,0 +1,8 @@
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the GetBucketEncryption operation: User: arn:aws:sts::960589047484:assumed-role/equipo-sisaudiovisual-s3-backend/i-0d65d093b86780267 is not authorized to perform: s3:GetEncryptionConfiguration on resource: "arn:aws:s3:::sisaudiovisual-contenidosesiones-vicentecarlos" because no identity-based policy allows the s3:GetEncryptionConfiguration action
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the GetBucketVersioning operation: User: arn:aws:sts::960589047484:assumed-role/equipo-sisaudiovisual-s3-backend/i-0d65d093b86780267 is not authorized to perform: s3:GetBucketVersioning on resource: "arn:aws:s3:::sisaudiovisual-contenidosesiones-vicentecarlos" because no identity-based policy allows the s3:GetBucketVersioning action
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the GetPublicAccessBlock operation: User: arn:aws:sts::960589047484:assumed-role/equipo-sisaudiovisual-s3-backend/i-0d65d093b86780267 is not authorized to perform: s3:GetBucketPublicAccessBlock on resource: "arn:aws:s3:::sisaudiovisual-contenidosesiones-vicentecarlos" because no identity-based policy allows the s3:GetBucketPublicAccessBlock action
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the GetBucketPolicy operation: User: arn:aws:sts::960589047484:assumed-role/equipo-sisaudiovisual-s3-backend/i-0d65d093b86780267 is not authorized to perform: s3:GetBucketPolicy on resource: "arn:aws:s3:::sisaudiovisual-contenidosesiones-vicentecarlos" because no identity-based policy allows the s3:GetBucketPolicy action
