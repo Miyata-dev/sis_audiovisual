@@ -13,6 +13,7 @@ En esta etapa migramos la plataforma desarrollada en las Unidades 1 y 2 desde un
 
 Para desplegar el sistema bajo el principio de mínimo privilegio, construimos una VPC propia (`sisaudiovisual-proyecto-VicenteCarlos-vpc`) en el bloque `10.0.0.0/16`, dividida en cuatro subredes repartidas entre las zonas de disponibilidad `us-east-1a` y `us-east-1b`:
 
+
 - **Subredes públicas (capa de borde):** Alojan únicamente los componentes que requieren contacto con el exterior. El **Network Load Balancer (NLB)** recibe el tráfico TCP en los puertos `80` y `443` y lo reenvía directamente hacia el Target Group privado, mientras que el **NAT Gateway** (`sisaudiovisual-nat-gw`) entrega salida controlada a Internet para descargar parches de seguridad y consultar APIs sin exponer puertos entrantes.
 - **Subredes privadas (cómputo y datos):**
   - **Instancias EC2:** Corren Ubuntu 24.04 LTS bajo el **Auto Scaling Group** `sisaudiovisual-asg-grupo-VicenteCarlos`, desplegadas a partir de una AMI personalizada con las medidas de hardening ya aplicadas, sin IP pública asignada y con **IMDSv2 obligatorio** (`HttpTokens: required`) para proteger los metadatos de la instancia.

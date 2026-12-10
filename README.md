@@ -45,3 +45,24 @@ El sistema se despliega en **Amazon Web Services (AWS)** bajo un modelo multicap
 │   ├── monitoring/        # Configuración de Grafana (datasources y dashboards)
 │   └── deploy/            # Automatización de actualización de AMI y Auto Scaling Group
 └── docker-compose.yml     # Orquestación de contenedores con redes aisladas y políticas de seguridad
+```
+
+---
+
+## Seguridad, Hardening y Respaldos
+
+- **Segmentación y perímetro:** La infraestructura corre en una VPC propia sobre el bloque `10.0.0.0/16`, separando subredes públicas para el NLB y el NAT Gateway de subredes privadas para las instancias EC2 y Amazon RDS, junto con un VPC Gateway Endpoint para acceder a S3 por la red interna de AWS. Los Security Groups aplican denegación por defecto encadenando el tráfico entre NLB, EC2 y RDS.
+- **Host y contenedores:** Sobre Ubuntu 24.04 LTS deshabilitamos SSH por contraseña y acceso `root`, protegemos el servicio con `fail2ban` y filtramos el tráfico mediante UFW y la cadena `DOCKER-USER` de `iptables`, persistida con `sisaudiovisual-firewall.service`. Los contenedores corren con usuarios sin privilegios, `cap_drop: [ALL]`, `no-new-privileges:true` y comunicación aislada en red bridge interna.
+- **Criptografía y secretos:** Nginx fuerza redirección HTTPS con TLS 1.2/1.3, cabeceras de seguridad (`HSTS`, `CSP`, `X-Frame-Options` y `X-Content-Type-Options`) y renovación automática con Certbot. Los datos en reposo están cifrados con AWS KMS y S3, mientras que las credenciales se cargan en memoria al arrancar desde AWS Secrets Manager mediante el rol IAM de la instancia, sin secretos en el repositorio.
+- **Monitoreo y respaldos:** Grafana centraliza las métricas y registros de los servicios dentro de la red interna, y una tarea cron diaria respalda PostgreSQL hacia S3 con cifrado KMS, versionado y prueba de restauración verificada.
+
+El detalle técnico completo, el mapa criptográfico, el inventario de datos sensibles y las evidencias comparativas antes y después (`Lynis`, `Nmap`, `testssl.sh`, `Trivy` y `gitleaks`) están documentados en [docs/seguridad-u3.md](docs/seguridad-u3.md).
+
+---
+
+## Despliegue y Reproducibilidad
+
+1. **Variables de entorno:** Copiar `.env.example` a `.env` y configurar los archivos `.env` de cada servicio únicamente con parámetros operativos y los ARN de AWS Secrets Manager, sin incluir contraseñas ni llaves estáticas.
+2. **Hardening del servidor:** Ejecutar los scripts de `infrastructure/hardening/` (`ssh_fail2ban.sh` y `firewall.sh`) para aplicar las políticas de SSH, `fail2ban`, UFW y `DOCKER-USER`.
+3. **Levantamiento de servicios:** Ejecutar `docker compose up -d --build`, verificando que solo el proxy inverso publique los puertos `80` y `443` en el host.
+4. **Actualización de AMI y escalado:** Generar la nueva imagen AMI endurecida y refrescar el Auto Scaling Group `sisaudiovisual-asg-grupo-VicenteCarlos` con los scripts de `infrastructure/deploy/`.
