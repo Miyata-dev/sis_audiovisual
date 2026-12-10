@@ -107,7 +107,6 @@ Todas las salidas de auditoría y verificación reproducible se encuentran almac
 - **Responsabilidad del equipo:** Diseño de la VPC y segmentación de subredes, reglas restrictivas en Security Groups, hardening de Ubuntu 24.04 (SSH, `fail2ban`, UFW y `DOCKER-USER`), endurecimiento de contenedores, políticas IAM de mínimo privilegio, configuración TLS y validación de respaldos.
 
 ### Riesgos Residuales y Limitaciones del Entorno
-- **Ausencia de WAF en Capa 7:** Al operar el Network Load Balancer en Capa 4, el filtrado perimetral evalúa direcciones IP y puertos sin inspección profunda de payloads HTTP. Mitigamos este riesgo aplicando validación estricta de entrada en NestJS, consultas parametrizadas mediante Prisma ORM y cabeceras CSP en Nginx.
 - **Dependencia de DNS dinámico gratuito (`DuckDNS`):** Una indisponibilidad externa de DuckDNS afectaría la resolución de nombres sin comprometer la operación interna en AWS.
 - **CVEs en imágenes base y recarga de secretos:** Los hallazgos remanentes reportados por Trivy en librerías del sistema base se acotan ejecutando los procesos sin privilegios y dentro de una red aislada. Asimismo, ante rotaciones automáticas de Secrets Manager, la recarga requiere reiniciar el contenedor del backend.
 - **Restricciones de la cuenta compartida (`960589047484`):** El perfil IAM asociado a la instancia EC2 no posee permisos de inventario global como `ec2:DescribeVolumes`, por lo que las evidencias de cifrado de volúmenes EBS e IAM se extrajeron mediante el usuario `equipo2` en AWS CloudShell.
